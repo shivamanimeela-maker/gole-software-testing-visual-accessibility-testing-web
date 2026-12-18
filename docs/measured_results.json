@@ -1,0 +1,176 @@
+{
+  "executedAt": "2026-12-18T17:56:58.277Z",
+  "baseUrl": "http://127.0.0.1:4173",
+  "browsers": [
+    "chrome",
+    "msedge"
+  ],
+  "zoomChecks": [
+    {
+      "browser": "chrome",
+      "zoom": "100%",
+      "innerWidth": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "browser": "chrome",
+      "zoom": "125%",
+      "innerWidth": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "browser": "chrome",
+      "zoom": "150%",
+      "innerWidth": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "browser": "chrome",
+      "zoom": "200%",
+      "innerWidth": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "browser": "msedge",
+      "zoom": "100%",
+      "innerWidth": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "browser": "msedge",
+      "zoom": "125%",
+      "innerWidth": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "browser": "msedge",
+      "zoom": "150%",
+      "innerWidth": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "browser": "msedge",
+      "zoom": "200%",
+      "innerWidth": 1280,
+      "scrollWidth": 1280
+    }
+  ],
+  "a11yScans": [
+    {
+      "browser": "chrome",
+      "build": "ligature",
+      "violationsCount": 0,
+      "violations": []
+    },
+    {
+      "browser": "chrome",
+      "build": "pua",
+      "violationsCount": 0,
+      "violations": []
+    },
+    {
+      "browser": "msedge",
+      "build": "ligature",
+      "violationsCount": 0,
+      "violations": []
+    },
+    {
+      "browser": "msedge",
+      "build": "pua",
+      "violationsCount": 0,
+      "violations": []
+    }
+  ],
+  "copyPasteChecks": [
+    {
+      "browser": "chrome",
+      "build": "ligature",
+      "priceRole": "img",
+      "priceAriaLabel": "₹12,747.20",
+      "priceText": "₹012747.20",
+      "orderText": "ORD-005055-002347",
+      "qtyAriaLabel": "3",
+      "qtyText": "0003"
+    },
+    {
+      "browser": "chrome",
+      "build": "pua",
+      "priceRole": "img",
+      "priceAriaLabel": "₹12,747.20",
+      "priceText": "₹.",
+      "orderText": "ORD--",
+      "qtyAriaLabel": "3",
+      "qtyText": ""
+    },
+    {
+      "browser": "msedge",
+      "build": "ligature",
+      "priceRole": "img",
+      "priceAriaLabel": "₹12,747.20",
+      "priceText": "₹012747.20",
+      "orderText": "ORD-005055-002347",
+      "qtyAriaLabel": "3",
+      "qtyText": "0003"
+    },
+    {
+      "browser": "msedge",
+      "build": "pua",
+      "priceRole": "img",
+      "priceAriaLabel": "₹12,747.20",
+      "priceText": "₹.",
+      "orderText": "ORD--",
+      "qtyAriaLabel": "3",
+      "qtyText": ""
+    }
+  ],
+  "keyboardChecks": [
+    {
+      "browser": "chrome",
+      "typed": "987.5",
+      "liveDecimal": "987.5"
+    },
+    {
+      "browser": "msedge",
+      "typed": "987.5",
+      "liveDecimal": "987.5"
+    }
+  ],
+  "visualBaselines": [
+    {
+      "file": "tests/baselines/chrome-ligature-desktop-100.png",
+      "bytes": 63211
+    },
+    {
+      "file": "tests/baselines/chrome-ligature-mobile-375.png",
+      "bytes": 62002
+    },
+    {
+      "file": "tests/baselines/chrome-pua-desktop-100.png",
+      "bytes": 62910
+    },
+    {
+      "file": "tests/baselines/msedge-ligature-desktop-100.png",
+      "bytes": 63211
+    },
+    {
+      "file": "tests/baselines/msedge-ligature-mobile-375.png",
+      "bytes": 62002
+    },
+    {
+      "file": "tests/baselines/msedge-pua-desktop-100.png",
+      "bytes": 62910
+    }
+  ],
+  "passed": 26,
+  "failed": 2,
+  "failures": [
+    {
+      "name": "chrome [ligature] mobile 375x812 layout & baseline",
+      "error": "Mobile overflow: scrollWidth=507 > innerWidth=375"
+    },
+    {
+      "name": "msedge [ligature] mobile 375x812 layout & baseline",
+      "error": "Mobile overflow: scrollWidth=507 > innerWidth=375"
+    }
+  ]
+}

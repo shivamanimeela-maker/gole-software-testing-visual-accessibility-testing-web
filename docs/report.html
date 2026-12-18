@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Gole Web UI — Visual Regression &amp; Accessibility Test Report</title>
+  <style>
+    @page { size: A4; margin: 16mm 14mm; }
+    body { font-family: "Segoe UI", Arial, sans-serif; color: #1e293b; font-size: 9.8pt; line-height: 1.45; margin: 0; }
+    h1 { font-size: 18pt; color: #0f172a; margin: 0 0 4px; }
+    h2 { font-size: 12.5pt; color: #0f172a; margin: 16px 0 6px; padding-bottom: 3px; border-bottom: 1.5px solid #cbd5e1; }
+    h3 { font-size: 10.5pt; color: #1e3a8a; margin: 10px 0 4px; }
+    p, li { margin: 4px 0; }
+    .meta { font-size: 8.8pt; color: #475569; margin-bottom: 12px; }
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 8pt; font-weight: 700; }
+    .pass { background: #dcfce7; color: #166534; }
+    .fail { background: #fee2e2; color: #991b1b; }
+    .info { background: #dbeafe; color: #1e40af; }
+    table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 8.7pt; }
+    th, td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
+    .box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #1e3a8a; padding: 8px 11px; margin: 8px 0; border-radius: 4px; }
+    .bug-box { background: #fef2f2; border: 1px solid #fca5a5; border-left: 4px solid #b91c1c; padding: 8px 11px; margin: 8px 0; border-radius: 4px; }
+    .imgs { display: flex; gap: 12px; align-items: flex-start; margin: 8px 0; }
+    .img-card { border: 1px solid #cbd5e1; padding: 6px; border-radius: 4px; text-align: center; }
+    .img-card img { display: block; max-width: 100%; height: auto; }
+    .caption { font-size: 7.8pt; color: #475569; margin-top: 4px; }
+    code { background: #f1f5f9; padding: 1px 3px; border-radius: 2px; font-size: 8.5pt; }
+    .page-break { page-break-before: always; }
+  </style>
+</head>
+<body>
+  <h1>Visual &amp; Accessibility Testing of Gole in a Web UI</h1>
+  <div class="meta">
+    <strong>Track:</strong> Software Testing (Manual + Automation) — eSetu Solutions Pvt. Ltd. Round 2 Assignment (Q1 of 3)<br/>
+    <strong>Candidate:</strong> Shivamani Meela | <strong>Date:</strong> 18 December 2026 | <strong>Repo:</strong> <code>gole-software-testing-visual-accessibility-testing-web</code><br/>
+    <strong>Packages:</strong> <code>@gole-number-system/react-gole@1.0.0</code> (MIT), <code>@gole-number-system/gole-core@1.0.0</code> (MIT), <code>@esetu-solutions/gole-number-system-fonts@1.0.2</code> (Community Licence v1.0)
+  </div>
+
+  <h2>1. Visual Regression Test Plan</h2>
+  <p>A React 19 + Vite storefront renders order IDs (<code>&lt;GoleText&gt;</code>), INR prices (<code>&lt;GoleCurrency&gt;</code>), quantities (<code>&lt;Gole&gt;</code>), dates/times (<code>&lt;GoleDate&gt;</code>, <code>&lt;GoleTime&gt;</code>), pair breakdowns (<code>&lt;GolePairs&gt;</code>), interactive input (<code>&lt;GoleInput&gt;</code>), and <code>useGole()</code> / <code>useGoleFontReady()</code> diagnostics. Only <strong>one</strong> font stylesheet loads per page via <code>?build=ligature</code> or <code>?build=pua</code>.</p>
+  <table>
+    <tr><th>Dimension</th><th>Plan / Implementation</th></tr>
+    <tr><td><strong>Tooling</strong></td><td><code>playwright-core@1.50</code> for deterministic screenshots &amp; layout metrics; <code>@axe-core/playwright@4.10</code> for automated WCAG 2.1 AA audits. Recommended CI diffing: Playwright <code>toHaveScreenshot()</code> with <code>maxDiffPixelRatio: 0.005</code> (or Percy / Chromatic for team review).</td></tr>
+    <tr><td><strong>Font Load Gate</strong></td><td>Wait for <code>useGoleFontReady() === true</code> and <code>await document.fonts.ready</code> before capturing baselines so fallback Latin digits are never mistaken for Gole glyphs.</td></tr>
+    <tr><td><strong>Browsers</strong></td><td><strong>Executed locally (Measured):</strong> Google Chrome (<code>chrome</code>) and Microsoft Edge (<code>msedge</code>), Windows 11.<br/><strong>Planned CI Matrix:</strong> Firefox (Gecko) and WebKit (Safari macOS/iOS) to verify OpenType <code>liga</code> shaping differences across engines.</td></tr>
+    <tr><td><strong>Viewports &amp; Zoom</strong></td><td>Desktop <code>1280×800</code> at <code>100%</code>, <code>125%</code>, <code>150%</code>, and <code>200%</code> CSS zoom; Mobile <code>375×812</code>. Dynamic live clocks (<code>&lt;GoleTime&gt;</code> without fixed <code>value</code>) are mocked/pinned or masked to prevent false diffs.</td></tr>
+    <tr><td><strong>Baseline Storage</strong></td><td>Versioned under <code>tests/baselines/&lt;browser&gt;-&lt;build&gt;-&lt;viewport&gt;.png</code>. Font upgrades (<code>GoleStandard</code>) require explicit visual review before updating baselines.</td></tr>
+  </table>
+
+  <h3>Measured Run Summary (18 Dec 2026 — 26 Passed, 2 Failed)</h3>
+  <table>
+    <tr><th>Check</th><th>Chrome</th><th>Edge</th><th>Measured Value / Result</th></tr>
+    <tr><td>GoleStandard Font Loaded (Ligature &amp; PUA)</td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td><code>status === "loaded"</code> on both builds</td></tr>
+    <tr><td>Desktop Baseline 1280×800 (Ligature)</td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td><code>63,211</code> bytes (identical across Chrome &amp; Edge)</td></tr>
+    <tr><td>Desktop Baseline 1280×800 (PUA)</td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td><code>62,910</code> bytes (identical across Chrome &amp; Edge)</td></tr>
+    <tr><td>axe-core WCAG 2.0/2.1 A &amp; AA Scan</td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td><strong>0 violations</strong> on both builds</td></tr>
+    <tr><td>Zoom 100%, 125%, 150%, 200% (1280×800)</td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td><code>scrollWidth = 1280 &lt;= innerWidth = 1280</code></td></tr>
+    <tr><td>Keyboard &amp; <code>&lt;GoleInput&gt;</code> Live Preview</td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td>Typed <code>"987.5"</code> → live readout <code>"987.5"</code></td></tr>
+    <tr><td>Mobile 375×812 Layout Integrity</td><td><span class="badge fail">FAIL</span></td><td><span class="badge fail">FAIL</span></td><td><code>scrollWidth = 507 &gt; innerWidth = 375</code> (see Bug Report)</td></tr>
+  </table>
+
+  <div class="imgs">
+    <div class="img-card" style="width: 68%;">
+      <img src="../tests/baselines/chrome-ligature-desktop-100.png" alt="Chrome desktop ligature baseline" />
+      <div class="caption">Measured Baseline: Chrome Desktop 1280×800 (Ligature build, 63,211 bytes)</div>
+    </div>
+    <div class="img-card" style="width: 28%;">
+      <img src="../tests/baselines/chrome-ligature-mobile-375.png" alt="Chrome mobile overflow" />
+      <div class="caption">Caught Defect: 375×812 Mobile (scrollWidth 507px)</div>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <h2>2. Accessibility Checklist (Gole Web UI)</h2>
+  <table>
+    <tr><th>Category</th><th>Requirement / Test Item</th><th>Status &amp; Observation</th></tr>
+    <tr><td><strong>Screen Readers (ARIA)</strong></td><td>Numbers wrapped in <code>role="img"</code> with plain decimal <code>aria-label</code> (keeping thousands separators in currency labels).</td><td><span class="badge pass">PASS (DOM Measured)</span> <code>&lt;GoleCurrency value={12747.2} /&gt;</code> renders <code>role="img"</code>, <code>aria-label="₹12,747.20"</code>; qty <code>3</code> renders <code>aria-label="3"</code>. <em>Assumption:</em> manual NVDA/VoiceOver/JAWS announcement testing should still confirm no double-reading of nested spans.</td></tr>
+    <tr><td><strong>Screen Readers (Live)</strong></td><td>Dynamic <code>&lt;GoleTime&gt;</code> updates must not spam assistive tech announcements every second.</td><td><span class="badge info">MANUAL CHECK</span> Avoid <code>aria-live="assertive"</code> on ticking clocks; pin fixed times in snapshots.</td></tr>
+    <tr><td><strong>Copy / Paste (Ligature)</strong></td><td>Selecting and copying numbers in <code>Ligature</code> build returns readable ASCII digits.</td><td><span class="badge pass">PASS (with caveat)</span> Measured DOM text: <code>"₹012747.20"</code> and <code>"0003"</code> (left-padding zeros remain in copied text, which may confuse downstream paste targets expecting <code>"12747.20"</code> or <code>"3"</code>).</td></tr>
+    <tr><td><strong>Copy / Paste (PUA)</strong></td><td>Verify user expectation when copying text rendered in <code>PUA</code> build.</td><td><span class="badge info">KNOWN LIMIT</span> Measured DOM text: <code>"₹&#xE442;&#xE45C;&#xE470;.&#xE455;"</code> (U+E441–U+E4A4). Outside the <code>GoleStandard</code> font, PUA codepoints paste as blank boxes/tofu. Recommend Ligature build for user-selectable UI text, plus a "Copy decimal" button if PUA is required.</td></tr>
+    <tr><td><strong>Color Contrast</strong></td><td>WCAG 2.1 AA minimum 4.5:1 contrast for text, Gole glyphs, input borders, and <code>&lt;GolePairs&gt;</code> padding indicators.</td><td><span class="badge pass">PASS (axe-core)</span> 0 contrast violations across both builds in Chrome &amp; Edge. Note: manual check recommended for fine modifier strokes at 12px–14px.</td></tr>
+    <tr><td><strong>Keyboard Navigation</strong></td><td>All controls (build switcher links, <code>&lt;GoleInput&gt;</code>) reachable via <code>Tab</code>, visible <code>:focus-visible</code> ring, decimal typing works natively.</td><td><span class="badge pass">PASS (Measured)</span> <code>&lt;GoleInput&gt;</code> keeps the editable field in decimal digits so keyboard entry never shows misleading odd-digit Gole ligatures mid-typing.</td></tr>
+    <tr><td><strong>Reflow (WCAG 1.4.10)</strong></td><td>Content usable at 320–375px width / 200% zoom without horizontal page scroll.</td><td><span class="badge fail">FAIL on 375px</span> Desktop zoom 100–200% passed, but 375px mobile overflowed to <code>507px</code> (Bug #GOLE-UI-001 below).</td></tr>
+    <tr><td><strong>Legal Compliance</strong></td><td>Gole Community Licence §3 requires statutory prices/IDs to remain available in prescribed decimal form alongside Gole.</td><td><span class="badge pass">VERIFIED</span> Decimal values remain accessible in <code>aria-label</code> and live decimal helper text.</td></tr>
+  </table>
+
+  <h2>3. Sample Bug Report (Real Defect Caught in Automated Run)</h2>
+  <div class="bug-box">
+    <h3>BUG-GOLE-UI-001: Mobile Horizontal Overflow (507px on 375px Viewport) in Orders Table Card</h3>
+    <table>
+      <tr><th style="width:22%;">Severity / Priority</th><td><strong>Medium / P2</strong> (Violates WCAG 2.1 SC 1.4.10 Reflow on mobile screens; cuts off card border)</td></tr>
+      <tr><th>Component / Area</th><td><code>src/App.jsx</code> + <code>src/App.css</code> — <code>.main-grid &gt; .card</code> wrapping <code>&lt;GoleText&gt;</code> / <code>&lt;GoleCurrency&gt;</code> table</td></tr>
+      <tr><th>Environment</th><td>Google Chrome &amp; Microsoft Edge (Windows 11, headless), <code>viewport: 375×812</code>, <code>@gole-number-system/react-gole@1.0.0</code> (Ligature build)</td></tr>
+      <tr><th>Steps to Reproduce</th><td>
+        1. Run <code>npm run build</code> and start preview server at <code>http://127.0.0.1:4173/?build=ligature</code>.<br/>
+        2. Open the page in Chrome or Edge at viewport <code>375×812</code>.<br/>
+        3. Measure <code>document.documentElement.scrollWidth</code> vs <code>window.innerWidth</code> (or scroll right visually).
+      </td></tr>
+      <tr><th>Expected Result</th><td><code>scrollWidth &lt;= 375</code>; the Orders table scrolls horizontally inside <code>.table-wrap</code> without pushing the outer card past the 375px viewport.</td></tr>
+      <tr><th>Actual Result</th><td><code>scrollWidth = 507px</code> vs <code>innerWidth = 375px</code> (<strong>+132px overflow</strong>) on both Chrome and Edge. Because <code>.card</code> is a CSS Grid item without <code>min-width: 0</code>, its implicit minimum width expands to match the table width instead of letting <code>.table-wrap { overflow-x: auto }</code> constrain it.</td></tr>
+      <tr><th>Evidence</th><td><code>tests/baselines/chrome-ligature-mobile-375.png</code>, <code>tests/baselines/msedge-ligature-mobile-375.png</code>, and <code>docs/measured_results.json</code>.</td></tr>
+      <tr><th>Suggested Fix</th><td>Add <code>min-width: 0;</code> to <code>.card</code> in <code>src/App.css</code> (and <code>white-space: nowrap;</code> on Order ID / Price cells inside <code>.table-wrap</code> so Gole order IDs stay on one line while scrolling inside the card), then re-run <code>npm test</code>.</td></tr>
+    </table>
+  </div>
+
+  <div class="box">
+    <h3>Second Realism Note (Known PUA Copy/Paste Defect Risk for Production Teams)</h3>
+    <p>If an app loads <code>styles-pua.css</code> (<code>build="pua"</code>) for selectable Order IDs or Prices, copying <code>ORD-005055-002347</code> or <code>₹12,747.20</code> copies raw Private Use Area characters (<code>\uE441–\uE4A4</code>) instead of digits. PUA should only be used for canvas, letter-spaced text, or PDF tools where OpenType ligatures fail—never for selectable checkout tables without a separate decimal copy action.</p>
+  </div>
+
+  <h2>4. Sources, Licences &amp; Assumptions</h2>
+  <ul>
+    <li><strong>Sources Cited:</strong> eSetu Live Demos (<code>https://www.esetu.in/experience-in-gole</code>), Integration Docs (<code>https://www.esetu.in/gole-number-system/technology-integration</code>), Fonts Repo (<code>https://github.com/esetu-solutions/gole-number-system-fonts</code>), Community Licence v1.0 (<code>https://www.esetu.in/gole-number-system/licence</code>), and installed npm package READMEs / <code>.d.ts</code> files (<code>gole-core@1.0.0</code>, <code>react-gole@1.0.0</code>).</li>
+    <li><strong>Assumptions &amp; Limits:</strong> Official docs do not specify exact screen-reader phrasing across NVDA/VoiceOver/JAWS for nested <code>&lt;span class="gole"&gt;</code> inside <code>role="img"</code>; manual assistive-tech testing is flagged accordingly. All numeric results in Section 1 &amp; 3 are <strong>measured</strong> from live execution on 18 Dec 2026.</li>
+    <li><strong>Attribution:</strong> <code>Gole Number System™ by eSetu Solutions Pvt. Ltd. – https://esetu.in</code></li>
+  </ul>
+</body>
+</html>
